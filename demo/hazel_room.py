@@ -30,7 +30,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
 def now() -> str:
-    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
 
 
 def sha256(path: Path) -> str:
@@ -187,18 +187,26 @@ def run_hazel(room: Path, hazel: Path, timeout: int) -> tuple[list[dict], str]:
     return rows, result.stderr
 
 
+def transcript_rows(rows: list[dict], room_sha: str, ops_sha: str, clock=now) -> list[dict]:
+    """Wrap each accepted observation at its own system-time coordinate."""
+    return [
+        {"at": clock(), "room_sha256": room_sha, "ops_sha256": ops_sha, "out": row}
+        for row in rows
+    ]
+
+
 def cmd_run(args) -> int:
     room = Path(args.room).resolve()
     data = manifest(room)
     room_sha, ops_sha = sha256(room / "room.hz"), sha256(room / "ops.ndjson")
     rows, stderr = run_hazel(room, Path(args.hazel).resolve(), args.timeout)
-    stamp = now()
+    wrapped_rows = transcript_rows(rows, room_sha, ops_sha)
     with (room / "transcript.ndjson").open("a", encoding="utf-8") as stream:
-        for row in rows:
-            wrapped = {"at": stamp, "room_sha256": room_sha, "ops_sha256": ops_sha, "out": row}
+        for wrapped in wrapped_rows:
             stream.write(json.dumps(wrapped, ensure_ascii=False, sort_keys=True) + "\n")
     (room / "stderr.log").write_text(stderr, encoding="utf-8")
     last = rows[-1]
+    stamp = wrapped_rows[-1]["at"]
     initial = all_binding_ids(data)
     open_names = list(last.get("open") or [])
     status = {"schema": STATUS_SCHEMA, "id": data["id"], "page_anchor": data["page_anchor"],

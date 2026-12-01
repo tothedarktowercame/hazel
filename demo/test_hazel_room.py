@@ -4,9 +4,15 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
+
+import importlib.util
 
 
 TOOL = Path(__file__).with_name("hazel_room.py")
+SPEC = importlib.util.spec_from_file_location("hazel_room", TOOL)
+HAZEL_ROOM = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(HAZEL_ROOM)
 
 
 class HazelRoomTest(unittest.TestCase):
@@ -65,6 +71,28 @@ class HazelRoomTest(unittest.TestCase):
                                    "--evidence", "~/decision.md", ok=False)
             self.assertEqual(2, result.returncode)
             self.assertIn("path:, certificate:, or git:", result.stderr)
+
+    def test_transcript_rows_get_per_operation_system_times(self):
+        clock = mock.Mock(side_effect=[
+            "2026-12-01T03:02:43.000001Z",
+            "2026-12-01T03:02:43.000002Z",
+            "2026-12-01T03:02:43.000003Z",
+        ])
+        rows = HAZEL_ROOM.transcript_rows(
+            [{"revision": 8}, {"revision": 9}, {"revision": 10}],
+            "room-sha",
+            "ops-sha",
+            clock=clock,
+        )
+        self.assertEqual(
+            [
+                "2026-12-01T03:02:43.000001Z",
+                "2026-12-01T03:02:43.000002Z",
+                "2026-12-01T03:02:43.000003Z",
+            ],
+            [row["at"] for row in rows],
+        )
+        self.assertEqual([8, 9, 10], [row["out"]["revision"] for row in rows])
 
 
 if __name__ == "__main__":
