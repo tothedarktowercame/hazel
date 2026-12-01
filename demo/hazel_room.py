@@ -20,6 +20,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import uuid
 
 
 SCHEMA = "hazel-closure-room-v2"
@@ -53,6 +54,12 @@ def write_json(path: Path, value) -> None:
 def append_jsonl(path: Path, value) -> None:
     with path.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def manifest(room: Path) -> dict:
@@ -105,6 +112,7 @@ def cmd_new(args) -> int:
     write_json(room / "manifest.json", data)
     (room / "room.hz").write_text(make_room(data), encoding="utf-8")
     (room / "ops.ndjson").write_text('{"op":"look"}\n', encoding="utf-8")
+    (room / "op-events.jsonl").write_text("", encoding="utf-8")
     (room / "fills.jsonl").write_text("", encoding="utf-8")
     print(room)
     return 0
@@ -164,11 +172,24 @@ def cmd_fill(args) -> int:
             raise ValueError(f"evidence refused: {reason}")
     op = lambda path, code: {"op": "step", "expected_revision": "next", "tool": "update_definition",
                              "args": {"path": path, "code": code}}
+    next_revision = 1 + sum(item.get("op") == "step" for item in read_jsonl(room / "ops.ndjson"))
+    fill_id = args.job or "fill-" + str(uuid.uuid4())
+    implementation_at = now()
     append_jsonl(room / "ops.ndjson", op(args.hole, args.value))
+    append_jsonl(room / "op-events.jsonl", {
+        "revision": next_revision, "accepted_at": implementation_at,
+        "fill_id": fill_id, "role": "implementation", "hole": args.hole,
+    })
     if args.evidence:
+        evidence_at = now()
         append_jsonl(room / "ops.ndjson", op(args.hole + "_evidence", quote_hazel_string(args.evidence)))
+        append_jsonl(room / "op-events.jsonl", {
+            "revision": next_revision + 1, "accepted_at": evidence_at,
+            "fill_id": fill_id, "role": "evidence", "hole": args.hole + "_evidence",
+        })
     append_jsonl(room / "ops.ndjson", {"op": "look"})
-    append_jsonl(room / "fills.jsonl", {"at": now(), "hole": args.hole, "value": args.value,
+    append_jsonl(room / "fills.jsonl", {"at": implementation_at, "fill_id": fill_id,
+                                         "hole": args.hole, "value": args.value,
                                          "evidence": args.evidence, "by": args.by, "job": args.job})
     return 0
 
@@ -187,12 +208,28 @@ def run_hazel(room: Path, hazel: Path, timeout: int) -> tuple[list[dict], str]:
     return rows, result.stderr
 
 
-def transcript_rows(rows: list[dict], room_sha: str, ops_sha: str, clock=now) -> list[dict]:
-    """Wrap each accepted observation at its own system-time coordinate."""
-    return [
-        {"at": clock(), "room_sha256": room_sha, "ops_sha256": ops_sha, "out": row}
-        for row in rows
-    ]
+def transcript_rows(rows: list[dict], room_sha: str, ops_sha: str,
+                    op_events: list[dict], prior_revisions: set[int], observed_at: str) -> list[dict]:
+    """Select new accepted transitions and join their acceptance metadata."""
+    events = {event["revision"]: event for event in op_events}
+    wrapped = []
+    for row in rows:
+        revision = row.get("revision")
+        if row.get("status") != "accepted" or revision in prior_revisions:
+            continue
+        event = events.get(revision, {})
+        accepted_at = event.get("accepted_at")
+        wrapped.append({
+            "at": accepted_at or observed_at,
+            "accepted_at": accepted_at,
+            "observed_at": observed_at,
+            "fill_id": event.get("fill_id"),
+            "role": event.get("role"),
+            "room_sha256": room_sha,
+            "ops_sha256": ops_sha,
+            "out": row,
+        })
+    return wrapped
 
 
 def cmd_run(args) -> int:
@@ -200,13 +237,22 @@ def cmd_run(args) -> int:
     data = manifest(room)
     room_sha, ops_sha = sha256(room / "room.hz"), sha256(room / "ops.ndjson")
     rows, stderr = run_hazel(room, Path(args.hazel).resolve(), args.timeout)
-    wrapped_rows = transcript_rows(rows, room_sha, ops_sha)
-    with (room / "transcript.ndjson").open("a", encoding="utf-8") as stream:
+    observed_at = now()
+    transcript_path = room / "transcript.ndjson"
+    prior_revisions = {
+        row.get("out", {}).get("revision")
+        for row in read_jsonl(transcript_path)
+        if row.get("out", {}).get("status") == "accepted"
+    }
+    wrapped_rows = transcript_rows(
+        rows, room_sha, ops_sha, read_jsonl(room / "op-events.jsonl"), prior_revisions, observed_at
+    )
+    with transcript_path.open("a", encoding="utf-8") as stream:
         for wrapped in wrapped_rows:
             stream.write(json.dumps(wrapped, ensure_ascii=False, sort_keys=True) + "\n")
     (room / "stderr.log").write_text(stderr, encoding="utf-8")
     last = rows[-1]
-    stamp = wrapped_rows[-1]["at"]
+    stamp = observed_at
     initial = all_binding_ids(data)
     open_names = list(last.get("open") or [])
     status = {"schema": STATUS_SCHEMA, "id": data["id"], "page_anchor": data["page_anchor"],

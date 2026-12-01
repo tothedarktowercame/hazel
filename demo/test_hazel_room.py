@@ -4,7 +4,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest import mock
 
 import importlib.util
 
@@ -45,6 +44,11 @@ class HazelRoomTest(unittest.TestCase):
             fill = json.loads((room / "fills.jsonl").read_text())
             self.assertEqual("test-seat", fill["by"])
             self.assertEqual("job-1", fill["job"])
+            self.assertEqual("job-1", fill["fill_id"])
+            events = [json.loads(x) for x in (room / "op-events.jsonl").read_text().splitlines()]
+            self.assertEqual([1, 2], [event["revision"] for event in events])
+            self.assertEqual(["implementation", "evidence"], [event["role"] for event in events])
+            self.assertEqual(["job-1", "job-1"], [event["fill_id"] for event in events])
             self.assertEqual(0, self.run_tool("check-evidence", room).returncode)
 
             write = {"schema": "hazel-room-status-v1", "state": "partly-filled"}
@@ -72,27 +76,35 @@ class HazelRoomTest(unittest.TestCase):
             self.assertEqual(2, result.returncode)
             self.assertIn("path:, certificate:, or git:", result.stderr)
 
-    def test_transcript_rows_get_per_operation_system_times(self):
-        clock = mock.Mock(side_effect=[
-            "2026-12-01T03:02:43.000001Z",
-            "2026-12-01T03:02:43.000002Z",
-            "2026-12-01T03:02:43.000003Z",
-        ])
+    def test_transcript_rows_join_acceptance_time_and_skip_replays(self):
         rows = HAZEL_ROOM.transcript_rows(
-            [{"revision": 8}, {"revision": 9}, {"revision": 10}],
+            [
+                {"revision": 8, "status": "accepted"},
+                {"revision": 9, "status": "accepted"},
+                {"revision": 10, "status": "accepted"},
+                {"revision": 10, "status": "looked"},
+            ],
             "room-sha",
             "ops-sha",
-            clock=clock,
-        )
-        self.assertEqual(
             [
-                "2026-12-01T03:02:43.000001Z",
-                "2026-12-01T03:02:43.000002Z",
-                "2026-12-01T03:02:43.000003Z",
+                {"revision": 9, "accepted_at": "2026-12-01T03:02:41.000001Z",
+                 "fill_id": "fill-1", "role": "implementation"},
+                {"revision": 10, "accepted_at": "2026-12-01T03:02:41.000002Z",
+                 "fill_id": "fill-1", "role": "evidence"},
             ],
-            [row["at"] for row in rows],
+            {8},
+            "2026-12-01T03:02:43.000001Z",
         )
-        self.assertEqual([8, 9, 10], [row["out"]["revision"] for row in rows])
+        self.assertEqual([9, 10], [row["out"]["revision"] for row in rows])
+        self.assertEqual(
+            ["2026-12-01T03:02:41.000001Z", "2026-12-01T03:02:41.000002Z"],
+            [row["accepted_at"] for row in rows],
+        )
+        self.assertEqual(["fill-1", "fill-1"], [row["fill_id"] for row in rows])
+        self.assertEqual(
+            ["2026-12-01T03:02:43.000001Z", "2026-12-01T03:02:43.000001Z"],
+            [row["observed_at"] for row in rows],
+        )
 
 
 if __name__ == "__main__":
