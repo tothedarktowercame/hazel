@@ -43,11 +43,18 @@ class HazelRoomTest(unittest.TestCase):
 
             write = {"schema": "hazel-room-status-v1", "state": "partly-filled"}
             (room / "status.json").write_text(json.dumps(write))
+            legacy = root / "legacy-room"
+            legacy.mkdir()
+            (legacy / "manifest.json").write_text(json.dumps({
+                "schema": "hazel-literature-closure-room-v1", "id": "legacy-room",
+                "page_anchor": "wm-limit-fixture"
+            }))
             self.run_tool("index", root)
             index = json.loads((root / "rooms.json").read_text())
             self.assertEqual("hazel-room-index-v1", index["schema"])
-            self.assertEqual("room-one", index["rooms"][0]["id"])
-            self.assertEqual("partly-filled", index["rooms"][0]["status"]["state"])
+            by_id = {room["id"]: room for room in index["rooms"]}
+            self.assertEqual("partly-filled", by_id["room-one"]["status"]["state"])
+            self.assertEqual("hazel-literature-closure-room-v1", by_id["legacy-room"]["manifest_schema"])
 
     def test_refuses_uncheckable_evidence(self):
         with tempfile.TemporaryDirectory() as raw:

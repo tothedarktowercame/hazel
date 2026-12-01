@@ -23,6 +23,7 @@ import sys
 
 
 SCHEMA = "hazel-closure-room-v2"
+LEGACY_SCHEMA = "hazel-literature-closure-room-v1"
 STATUS_SCHEMA = "hazel-room-status-v1"
 INDEX_SCHEMA = "hazel-room-index-v1"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -241,13 +242,15 @@ def cmd_index(args) -> int:
             data = read_json(path)
         except (OSError, ValueError):
             continue
-        if data.get("schema") != SCHEMA:
+        if data.get("schema") not in (SCHEMA, LEGACY_SCHEMA):
             continue
         room = path.parent
         status_path = room / "status.json"
         status = read_json(status_path) if status_path.exists() else None
+        command = (f"{args.tool} run {room}" if data.get("schema") == SCHEMA else
+                   f"legacy room: replay {room / 'ops.ndjson'} against {room / 'room.hz'}")
         rooms.append({"id": data.get("id"), "anchor": data.get("page_anchor"), "room": str(room),
-                      "command": f"{args.tool} run {room}", "status": status})
+                      "manifest_schema": data.get("schema"), "command": command, "status": status})
     output = Path(args.output).resolve() if args.output else root / "rooms.json"
     write_json(output, {"schema": INDEX_SCHEMA, "generated_at": now(), "rooms": rooms})
     print(output)
