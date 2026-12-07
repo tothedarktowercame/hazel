@@ -15,5 +15,5 @@ let lean_matches_click = lean_matches > 0 in
 let value_check_agrees = value_check_registered && value_check_succeeded && value_check_cases > 0 && value_check_cases == value_check_agreeing in
 let row_complete = lean_matches_click && clojure_reached_from_click && catalogue_paragraph_present && value_check_agrees && arxana_record_present && certificate_line_present in
 let still_missing = if row_complete then "none" else "Lean match; registered value check; Arxana record; certificate line" in
-let join_state = "wm_row_rooms.py futon2 942683bc958a4a480be651c471e3475f2ad2c1f8 checker-json-mtime 1796635255 source /home/joe/storage/cascade-live/wm-r-checklist.json" in
+let join_state = "wm_row_rooms.py futon2 16589724ec7313c27d3e08930b52e939dc0df501 checker-json-mtime 1796638659 source /home/joe/storage/cascade-live/wm-r-checklist.json" in
 (lean_matches, lean_differs, lean_no_counterpart, lean_old_path, lean_matches_click, clojure_reached_from_click, catalogue_paragraph_present, value_check_registered, value_check_cases, value_check_agreeing, value_check_succeeded, value_check_failure, arxana_record_present, certificate_line_present, still_missing, row_complete, join_state)
