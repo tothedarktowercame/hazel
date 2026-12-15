@@ -1,0 +1,43 @@
+let expected_family_count = 7 in
+let model_present = true in
+let kinds_present = true in
+let trial_present = true in
+let stack_present = true in
+let roster_present = true in
+let record_present = true in
+let operation_present = true in
+let represented_family_count = 7 in
+let every_family_present = model_present && kinds_present && trial_present && stack_present && roster_present && record_present && operation_present && represented_family_count == expected_family_count in
+let denominator_count = 7 in
+let discharged_count = 5 in
+let reduced_count = 1 in
+let residual_count = 1 in
+let blocked_count = 0 in
+let states_cover_denominator = discharged_count + reduced_count + residual_count + blocked_count == denominator_count in
+let states_pairwise_disjoint = true in
+let reduction_declared = true in
+let residual_consequence_declared = true in
+let residual_guard_declared = true in
+let residual_reopen_declared = true in
+let residual_complete = residual_consequence_declared && residual_guard_declared && residual_reopen_declared in
+let authority_pins_match = true in
+let evidence_pins_match = true in
+let fixture_only = true in
+let conforming_certificate = every_family_present && states_cover_denominator && states_pairwise_disjoint && blocked_count == 0 && reduction_declared && residual_complete && authority_pins_match && evidence_pins_match && fixture_only in
+let missing_family_certificate = false && kinds_present && trial_present && stack_present && roster_present && record_present && operation_present && represented_family_count == expected_family_count in
+let double_state_discharged_count = 6 in
+let double_state_reduced_count = 1 in
+let double_state_residual_count = 1 in
+let double_state_blocked_count = 0 in
+let double_state_certificate = double_state_discharged_count + double_state_reduced_count + double_state_residual_count + double_state_blocked_count == denominator_count in
+let hidden_blocker_count = 1 in
+let hidden_blocker_certificate = every_family_present && states_cover_denominator && hidden_blocker_count == 0 in
+let unguarded_residual_certificate = every_family_present && states_cover_denominator && residual_consequence_declared && false && residual_reopen_declared in
+let wrong_authority_certificate = every_family_present && states_cover_denominator && states_pairwise_disjoint && blocked_count == 0 && reduction_declared && residual_complete && false && evidence_pins_match in
+let missing_family_caught = missing_family_certificate == false in
+let double_state_caught = double_state_certificate == false in
+let hidden_blocker_caught = hidden_blocker_certificate == false in
+let unguarded_residual_caught = unguarded_residual_certificate == false in
+let wrong_authority_caught = wrong_authority_certificate == false in
+let all_falsifiers_caught = missing_family_caught && double_state_caught && hidden_blocker_caught && unguarded_residual_caught && wrong_authority_caught in
+(conforming_certificate, missing_family_certificate, double_state_certificate, hidden_blocker_certificate, unguarded_residual_certificate, wrong_authority_certificate, all_falsifiers_caught)
