@@ -1,5 +1,7 @@
 let aligned = fun self_heal_enabled -> fun aligned_hook_invoked -> fun incident_hook_installed ->
   (if self_heal_enabled then false else true) && aligned_hook_invoked && incident_hook_installed in
+let admitted = fun makeup_state_current -> fun artifact_roles_unique -> fun proof_reduction_bounded -> fun durable_alignment_receipt ->
+  makeup_state_current && artifact_roles_unique && proof_reduction_bounded && durable_alignment_receipt in
 let wanted = aligned(false)(true)(true) in
 let false_self_heal = aligned(true)(true)(true) in
 let false_no_aligned_hook = aligned(false)(false)(true) in
@@ -8,4 +10,14 @@ let all_falsifiers_caught =
   (if false_self_heal then false else true) &&
   (if false_no_aligned_hook then false else true) &&
   (if false_no_incident_hook then false else true) in
-(wanted, false_self_heal, false_no_aligned_hook, false_no_incident_hook, all_falsifiers_caught)
+let admission_wanted = admitted(true)(true)(true)(true) in
+let false_stale_makeup = admitted(false)(true)(true)(true) in
+let false_ambiguous_artifact = admitted(true)(false)(true)(true) in
+let false_unbounded_proof = admitted(true)(true)(false)(true) in
+let false_ephemeral_receipt = admitted(true)(true)(true)(false) in
+let admission_falsifiers_caught =
+  (if false_stale_makeup then false else true) &&
+  (if false_ambiguous_artifact then false else true) &&
+  (if false_unbounded_proof then false else true) &&
+  (if false_ephemeral_receipt then false else true) in
+(wanted, all_falsifiers_caught, admission_wanted, admission_falsifiers_caught)
