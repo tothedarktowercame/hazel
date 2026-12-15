@@ -1,0 +1,11 @@
+let aligned = fun self_heal_enabled -> fun aligned_hook_invoked -> fun incident_hook_installed ->
+  (if self_heal_enabled then false else true) && aligned_hook_invoked && incident_hook_installed in
+let wanted = aligned(false)(true)(true) in
+let false_self_heal = aligned(true)(true)(true) in
+let false_no_aligned_hook = aligned(false)(false)(true) in
+let false_no_incident_hook = aligned(false)(true)(false) in
+let all_falsifiers_caught =
+  (if false_self_heal then false else true) &&
+  (if false_no_aligned_hook then false else true) &&
+  (if false_no_incident_hook then false else true) in
+(wanted, false_self_heal, false_no_aligned_hook, false_no_incident_hook, all_falsifiers_caught)
