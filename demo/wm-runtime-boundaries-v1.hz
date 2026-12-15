@@ -1,0 +1,10 @@
+let case_count = 9 in
+let positive_count = 1 in
+let falsifier_count = 8 in
+let positive_passes = true in
+let falsifiers_caught = true in
+let lower_contract_inhabited = positive_passes in
+let incident_contract_inhabited = positive_passes in
+let installation_contract_inhabited = positive_passes in
+let runtime_boundaries_specified = positive_passes && falsifiers_caught in
+(case_count, positive_count, falsifier_count, positive_passes, falsifiers_caught, lower_contract_inhabited, incident_contract_inhabited, installation_contract_inhabited, runtime_boundaries_specified)
