@@ -6,8 +6,8 @@ let discharged_count = 54 in
 let reduced_count = 0 in
 let residual_count = 9 in
 let blocked_count = 0 in
-let runtime_witnessed_count = 1 in
-let runtime_missing_count = 2 in
+let runtime_witnessed_count = 2 in
+let runtime_missing_count = 1 in
 let partition_count = discharged_count + reduced_count + residual_count + blocked_count in
 let denominator_accounted = partition_count == obligation_count in
 let runtime_ready = runtime_missing_count == 0 && runtime_witnessed_count > 0 in
