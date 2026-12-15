@@ -2,11 +2,14 @@ let schema_valid = true in
 let expected_family_count = 7 in
 let represented_family_count = 7 in
 let obligation_count = 63 in
-let discharged_count = 55 in
+let discharged_count = 54 in
 let reduced_count = 0 in
-let residual_count = 8 in
+let residual_count = 9 in
 let blocked_count = 0 in
+let runtime_witnessed_count = 1 in
+let runtime_missing_count = 2 in
 let partition_count = discharged_count + reduced_count + residual_count + blocked_count in
 let denominator_accounted = partition_count == obligation_count in
-let greenlight = schema_valid && represented_family_count == expected_family_count && denominator_accounted && blocked_count == 0 in
-(schema_valid, represented_family_count, obligation_count, discharged_count, reduced_count, residual_count, blocked_count, denominator_accounted, greenlight)
+let runtime_ready = runtime_missing_count == 0 && runtime_witnessed_count > 0 in
+let greenlight = schema_valid && represented_family_count == expected_family_count && denominator_accounted && blocked_count == 0 && runtime_ready in
+(schema_valid, represented_family_count, obligation_count, discharged_count, reduced_count, residual_count, blocked_count, runtime_witnessed_count, runtime_missing_count, denominator_accounted, runtime_ready, greenlight)
