@@ -1,0 +1,7 @@
+let case_count = 10 in
+let positive_count = 2 in
+let falsifier_count = 8 in
+let positives_pass = true in
+let falsifiers_caught = true in
+let carrier_contract_passes = positives_pass && falsifiers_caught in
+(case_count, positive_count, falsifier_count, positives_pass, falsifiers_caught, carrier_contract_passes)
