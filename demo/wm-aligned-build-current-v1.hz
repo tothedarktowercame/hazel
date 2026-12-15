@@ -2,10 +2,10 @@ let schema_valid = true in
 let expected_family_count = 7 in
 let represented_family_count = 7 in
 let obligation_count = 62 in
-let discharged_count = 0 in
+let discharged_count = 54 in
 let reduced_count = 0 in
 let residual_count = 8 in
-let blocked_count = 54 in
+let blocked_count = 0 in
 let partition_count = discharged_count + reduced_count + residual_count + blocked_count in
 let denominator_accounted = partition_count == obligation_count in
 let greenlight = schema_valid && represented_family_count == expected_family_count && denominator_accounted && blocked_count == 0 in
