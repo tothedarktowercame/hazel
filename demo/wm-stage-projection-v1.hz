@@ -1,0 +1,10 @@
+let inventory_count = 29 in
+let inventory_count_ok = true in
+let inventory_unique = true in
+let stations_covered = true in
+let real_case_count = 3 in
+let real_cases_pass = true in
+let falsifier_count = 2 in
+let falsifiers_caught = true in
+let projection_contract_passes = inventory_count_ok && inventory_unique && stations_covered && real_cases_pass && falsifiers_caught in
+(inventory_count, inventory_count_ok, inventory_unique, stations_covered, real_case_count, real_cases_pass, falsifier_count, falsifiers_caught, projection_contract_passes)

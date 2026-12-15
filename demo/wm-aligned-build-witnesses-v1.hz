@@ -1,7 +1,7 @@
 let schema_valid = true in
-let witness_count = 10 in
+let witness_count = 11 in
 let breadcrumb_count = 6 in
-let candidate_count = 4 in
+let candidate_count = 5 in
 let accepted_count = 0 in
 let obligations_with_witnesses = 10 in
 let implementation_discharge_started = accepted_count > 0 in
