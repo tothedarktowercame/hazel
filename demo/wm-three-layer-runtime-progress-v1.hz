@@ -13,7 +13,7 @@ let typed_operator_turn_moves_inference = true in
 let accumulated_observation_support_migrated = true in
 let invalid_profile_cannot_invoke_effect = true in
 let incomplete_profile_receipts_are_named = true in
-let finite_source_pinned_layer_trial_producer = true in
+let finite_source_pinned_layer_trial_producer_and_live_task_posterior_adapter = true in
 let authority_pinned_runtime_carrier_producer_verified = true in
 let three_trial_identity_chain_joins = true in
 let profile_certificate_generator_kernel_checked = true in
@@ -81,7 +81,7 @@ let profile_runtime_evidence =
   accumulated_observation_support_migrated &&
   invalid_profile_cannot_invoke_effect &&
   incomplete_profile_receipts_are_named &&
-  finite_source_pinned_layer_trial_producer &&
+  finite_source_pinned_layer_trial_producer_and_live_task_posterior_adapter &&
   authority_pinned_runtime_carrier_producer_verified &&
   three_trial_identity_chain_joins &&
   profile_certificate_generator_kernel_checked &&
