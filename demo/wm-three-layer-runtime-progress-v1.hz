@@ -53,6 +53,7 @@ let authority_and_diagnostic_vars_classified = true in
 let recruitment_support_vars_classified = true in
 let standalone_runtime_vars_classified = true in
 let mixed_canonical_root_residuals_recorded = true in
+let canonical_runtime_vars_individually_reviewed = true in
 let reachable_vars_and_effects_classified = true in
 let canonical_runtime_surface_fully_classified = false in
 let canonical_click_consumes_layer_transition_learning = false in
@@ -121,6 +122,7 @@ let shell_and_var_surface_evidence =
   recruitment_support_vars_classified &&
   standalone_runtime_vars_classified &&
   mixed_canonical_root_residuals_recorded &&
+  canonical_runtime_vars_individually_reviewed &&
   reachable_vars_and_effects_classified &&
   canonical_runtime_surface_fully_classified
 in
