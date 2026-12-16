@@ -12,7 +12,8 @@ let selected_enacted_divergence_refused = true in
 let canonical_action_trial_present = false in
 let action_counts_temperature_witness_present = false in
 let g_over_generated_units_present = false in
-let selected_unit_bound_to_enacted_members = false in
+let selected_unit_bound_to_enacted_members = true in
+let continuation_requires_action_decision = true in
 let diagramprover_construction_receipt_present = false in
 
 let static_roster_ready =
@@ -31,7 +32,8 @@ let runtime_action_layer_ready =
   canonical_action_trial_present &&
   action_counts_temperature_witness_present &&
   g_over_generated_units_present &&
-  selected_unit_bound_to_enacted_members
+  selected_unit_bound_to_enacted_members &&
+  continuation_requires_action_decision
 in
 let action_construction_greenlight =
   static_roster_ready && runtime_action_layer_ready
