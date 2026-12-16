@@ -15,6 +15,7 @@ let invalid_profile_cannot_invoke_effect = true in
 let incomplete_profile_receipts_are_named = true in
 let canonical_task_trial_wiring = true in
 let planning_decision_retainer_verified = true in
+let canonical_click_uses_fitted_cascade_trial = false in
 let authority_pinned_runtime_carrier_producer_verified = true in
 let three_trial_identity_chain_joins = true in
 let profile_certificate_generator_kernel_checked = true in
@@ -84,6 +85,7 @@ let profile_runtime_evidence =
   incomplete_profile_receipts_are_named &&
   canonical_task_trial_wiring &&
   planning_decision_retainer_verified &&
+  canonical_click_uses_fitted_cascade_trial &&
   authority_pinned_runtime_carrier_producer_verified &&
   three_trial_identity_chain_joins &&
   profile_certificate_generator_kernel_checked &&
