@@ -49,6 +49,7 @@ let world_and_outcome_observation_vars_classified = true in
 let external_repair_evidence_vars_classified = true in
 let admission_and_closure_vars_classified = true in
 let authority_and_diagnostic_vars_classified = true in
+let recruitment_support_vars_classified = true in
 let reachable_vars_and_effects_classified = false in
 let canonical_runtime_surface_fully_classified = false in
 let canonical_click_consumes_layer_transition_learning = false in
@@ -113,6 +114,7 @@ let shell_and_var_surface_evidence =
   external_repair_evidence_vars_classified &&
   admission_and_closure_vars_classified &&
   authority_and_diagnostic_vars_classified &&
+  recruitment_support_vars_classified &&
   reachable_vars_and_effects_classified &&
   canonical_runtime_surface_fully_classified
 in
