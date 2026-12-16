@@ -17,6 +17,8 @@ let finite_source_pinned_layer_trial_producer = true in
 let three_trial_identity_chain_joins = true in
 let profile_certificate_generator_kernel_checked = true in
 let profile_certificate_falsifiers_kernel_rejected = true in
+let layer_transition_learning_contract = true in
+let canonical_click_consumes_layer_transition_learning = false in
 let canonical_click_produces_carrier = false in
 let canonical_click_checks_before_effects = false in
 let runtime_certificate_kernel_checked = false in
@@ -40,6 +42,8 @@ let implementation_aligned =
   three_trial_identity_chain_joins &&
   profile_certificate_generator_kernel_checked &&
   profile_certificate_falsifiers_kernel_rejected &&
+  layer_transition_learning_contract &&
+  canonical_click_consumes_layer_transition_learning &&
   canonical_click_produces_carrier &&
   canonical_click_checks_before_effects &&
   runtime_certificate_kernel_checked
@@ -59,5 +63,7 @@ in
  three_trial_identity_chain_joins,
  profile_certificate_generator_kernel_checked,
  profile_certificate_falsifiers_kernel_rejected,
+ layer_transition_learning_contract,
+ canonical_click_consumes_layer_transition_learning,
  canonical_click_produces_carrier, canonical_click_checks_before_effects,
  runtime_certificate_kernel_checked, implementation_aligned)
