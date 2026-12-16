@@ -38,13 +38,21 @@ let runtime_action_layer_ready =
   continuation_requires_action_decision &&
   live_action_decision_observed
 in
-let action_construction_greenlight =
+let implementation_specification_aligned =
   static_roster_ready &&
-  runtime_action_layer_ready &&
+  canonical_action_trial_present &&
+  action_counts_temperature_witness_present &&
+  g_over_generated_units_present &&
+  selected_unit_bound_to_enacted_members &&
+  continuation_requires_action_decision &&
   diagramprover_construction_receipt_present &&
   diagramprover_receipt_does_not_claim_g
 in
+let action_construction_greenlight =
+  implementation_specification_aligned && runtime_action_layer_ready
+in
 (static_roster_ready,
+ implementation_specification_aligned,
  runtime_action_layer_ready,
  diagramprover_construction_receipt_present,
  action_construction_greenlight)
