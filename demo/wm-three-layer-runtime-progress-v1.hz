@@ -4,6 +4,7 @@ let structural_falsifiers_caught = true in
 let coupling_falsifiers_caught = true in
 let provenance_falsifiers_caught = true in
 let absent_carrier_is_refused = true in
+let profile_and_shadow_required_together = true in
 let canonical_click_produces_carrier = false in
 let canonical_click_checks_before_effects = false in
 let runtime_certificate_kernel_checked = false in
@@ -14,12 +15,13 @@ let implementation_aligned =
   coupling_falsifiers_caught &&
   provenance_falsifiers_caught &&
   absent_carrier_is_refused &&
+  profile_and_shadow_required_together &&
   canonical_click_produces_carrier &&
   canonical_click_checks_before_effects &&
   runtime_certificate_kernel_checked
 in
 (exact_three_layer_contract, structural_falsifiers_caught,
  coupling_falsifiers_caught, provenance_falsifiers_caught,
- absent_carrier_is_refused,
+ absent_carrier_is_refused, profile_and_shadow_required_together,
  canonical_click_produces_carrier, canonical_click_checks_before_effects,
  runtime_certificate_kernel_checked, implementation_aligned)
