@@ -14,6 +14,8 @@ let accumulated_observation_support_migrated = true in
 let invalid_profile_cannot_invoke_effect = true in
 let incomplete_profile_receipts_are_named = true in
 let finite_source_pinned_layer_trial_producer = true in
+let preselection_carrier_separated_from_completed_shadow = true in
+let preselection_carrier_structural_falsifiers_caught = true in
 let three_trial_identity_chain_joins = true in
 let profile_certificate_generator_kernel_checked = true in
 let profile_certificate_falsifiers_kernel_rejected = true in
@@ -81,6 +83,8 @@ let profile_runtime_evidence =
   invalid_profile_cannot_invoke_effect &&
   incomplete_profile_receipts_are_named &&
   finite_source_pinned_layer_trial_producer &&
+  preselection_carrier_separated_from_completed_shadow &&
+  preselection_carrier_structural_falsifiers_caught &&
   three_trial_identity_chain_joins &&
   profile_certificate_generator_kernel_checked &&
   profile_certificate_falsifiers_kernel_rejected &&
