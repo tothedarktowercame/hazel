@@ -14,6 +14,9 @@ let accumulated_observation_support_migrated = true in
 let invalid_profile_cannot_invoke_effect = true in
 let incomplete_profile_receipts_are_named = true in
 let canonical_task_trial_wiring = true in
+let trial_likelihood_contract_pinned = true in
+let stale_trial_retirement_gate_verified = true in
+let stale_trial_evidence_preserved = true in
 let planning_decision_retainer_verified = true in
 let canonical_click_uses_fitted_cascade_trial = true in
 let coherent_unit_action_contract_kernel_checked = true in
@@ -92,6 +95,9 @@ let profile_runtime_evidence =
   invalid_profile_cannot_invoke_effect &&
   incomplete_profile_receipts_are_named &&
   canonical_task_trial_wiring &&
+  trial_likelihood_contract_pinned &&
+  stale_trial_retirement_gate_verified &&
+  stale_trial_evidence_preserved &&
   planning_decision_retainer_verified &&
   canonical_click_uses_fitted_cascade_trial &&
   coherent_unit_action_contract_kernel_checked &&

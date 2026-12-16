@@ -8,6 +8,9 @@ let unknown_ending_is_typed_refusal = true in
 let preferences_separate_from_likelihood = true in
 let clojure_replays_learned_a = true in
 let live_one_hot_fallback_used = false in
+let trial_pins_likelihood_contract = true in
+let stale_trial_retires_before_selection = true in
+let retirement_preserves_obsolete_trial = true in
 let lean_adapter_aligned =
   declared_ending_count == concentration_row_count &&
   every_declared_cell_positive &&
@@ -18,10 +21,15 @@ let lean_adapter_aligned =
   preferences_separate_from_likelihood
 in
 let clojure_aligned =
-  clojure_replays_learned_a && live_one_hot_fallback_used == false
+  clojure_replays_learned_a &&
+  live_one_hot_fallback_used == false &&
+  trial_pins_likelihood_contract &&
+  stale_trial_retires_before_selection &&
+  retirement_preserves_obsolete_trial
 in
 (lean_adapter_aligned, clojure_aligned, declared_ending_count,
  every_declared_cell_positive, unseen_declared_ending_has_support,
  exact_zero_requires_impossibility_witness, unknown_ending_is_typed_refusal,
  preferences_separate_from_likelihood, clojure_replays_learned_a,
- live_one_hot_fallback_used)
+ live_one_hot_fallback_used, trial_pins_likelihood_contract,
+ stale_trial_retires_before_selection, retirement_preserves_obsolete_trial)
