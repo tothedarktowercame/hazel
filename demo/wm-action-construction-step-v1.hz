@@ -14,7 +14,8 @@ let action_counts_temperature_witness_present = false in
 let g_over_generated_units_present = false in
 let selected_unit_bound_to_enacted_members = true in
 let continuation_requires_action_decision = true in
-let diagramprover_construction_receipt_present = false in
+let diagramprover_construction_receipt_present = true in
+let diagramprover_receipt_does_not_claim_g = true in
 
 let static_roster_ready =
   lean_action_step_contract &&
@@ -36,7 +37,10 @@ let runtime_action_layer_ready =
   continuation_requires_action_decision
 in
 let action_construction_greenlight =
-  static_roster_ready && runtime_action_layer_ready
+  static_roster_ready &&
+  runtime_action_layer_ready &&
+  diagramprover_construction_receipt_present &&
+  diagramprover_receipt_does_not_claim_g
 in
 (static_roster_ready,
  runtime_action_layer_ready,
