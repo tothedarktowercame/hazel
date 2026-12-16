@@ -19,6 +19,7 @@ let canonical_click_uses_fitted_cascade_trial = true in
 let coherent_unit_action_contract_kernel_checked = true in
 let action_unit_outside_selected_cascade_refused = true in
 let singleton_subcascade_and_noop_grains_declared = true in
+let coherent_action_unit_roster_producer_verified = true in
 let canonical_action_trial_model_instantiated = false in
 let authority_pinned_runtime_carrier_producer_verified = true in
 let three_trial_identity_chain_joins = true in
@@ -93,6 +94,7 @@ let profile_runtime_evidence =
   coherent_unit_action_contract_kernel_checked &&
   action_unit_outside_selected_cascade_refused &&
   singleton_subcascade_and_noop_grains_declared &&
+  coherent_action_unit_roster_producer_verified &&
   canonical_action_trial_model_instantiated &&
   authority_pinned_runtime_carrier_producer_verified &&
   three_trial_identity_chain_joins &&
