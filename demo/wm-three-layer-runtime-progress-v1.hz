@@ -38,6 +38,7 @@ let qualified_click_wrapper_effects_classified = true in
 let delegated_click_launcher_effects_classified = true in
 let canonical_shell_effects_classified = true in
 let canonical_static_var_candidates_derived = true in
+let canonical_static_var_review_ledger_exact = true in
 let reachable_vars_and_effects_classified = false in
 let canonical_runtime_surface_fully_classified = false in
 let canonical_click_consumes_layer_transition_learning = false in
@@ -85,6 +86,7 @@ let implementation_aligned =
   delegated_click_launcher_effects_classified &&
   canonical_shell_effects_classified &&
   canonical_static_var_candidates_derived &&
+  canonical_static_var_review_ledger_exact &&
   reachable_vars_and_effects_classified &&
   canonical_runtime_surface_fully_classified &&
   canonical_click_consumes_layer_transition_learning &&
@@ -128,6 +130,7 @@ in
  delegated_click_launcher_effects_classified,
  canonical_shell_effects_classified,
  canonical_static_var_candidates_derived,
+ canonical_static_var_review_ledger_exact,
  reachable_vars_and_effects_classified,
  canonical_runtime_surface_fully_classified,
  canonical_click_consumes_layer_transition_learning,
