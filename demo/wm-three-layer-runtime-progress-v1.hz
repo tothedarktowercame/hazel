@@ -42,6 +42,7 @@ let canonical_static_var_review_ledger_exact = true in
 let dark_autonomous_repair_vars_retracted = true in
 let stop_line_and_evidence_vars_classified = true in
 let retrieval_support_vars_classified = true in
+let learning_and_observation_state_vars_classified = true in
 let reachable_vars_and_effects_classified = false in
 let canonical_runtime_surface_fully_classified = false in
 let canonical_click_consumes_layer_transition_learning = false in
@@ -99,6 +100,7 @@ let shell_and_var_surface_evidence =
   dark_autonomous_repair_vars_retracted &&
   stop_line_and_evidence_vars_classified &&
   retrieval_support_vars_classified &&
+  learning_and_observation_state_vars_classified &&
   reachable_vars_and_effects_classified &&
   canonical_runtime_surface_fully_classified
 in
