@@ -21,6 +21,8 @@ let layer_transition_learning_contract = true in
 let runtime_surface_census_checker = true in
 let static_namespace_surface_derived = true in
 let dynamic_resolution_sites_classified = true in
+let state_changing_effect_candidates_derived = true in
+let effect_gateways_and_dispositions_assigned = false in
 let reachable_vars_and_effects_classified = false in
 let canonical_runtime_surface_fully_classified = false in
 let canonical_click_consumes_layer_transition_learning = false in
@@ -51,6 +53,8 @@ let implementation_aligned =
   runtime_surface_census_checker &&
   static_namespace_surface_derived &&
   dynamic_resolution_sites_classified &&
+  state_changing_effect_candidates_derived &&
+  effect_gateways_and_dispositions_assigned &&
   reachable_vars_and_effects_classified &&
   canonical_runtime_surface_fully_classified &&
   canonical_click_consumes_layer_transition_learning &&
@@ -77,6 +81,8 @@ in
  runtime_surface_census_checker,
  static_namespace_surface_derived,
  dynamic_resolution_sites_classified,
+ state_changing_effect_candidates_derived,
+ effect_gateways_and_dispositions_assigned,
  reachable_vars_and_effects_classified,
  canonical_runtime_surface_fully_classified,
  canonical_click_consumes_layer_transition_learning,
