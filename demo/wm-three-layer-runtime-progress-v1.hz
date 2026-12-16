@@ -20,6 +20,9 @@ let coherent_unit_action_contract_kernel_checked = true in
 let action_unit_outside_selected_cascade_refused = true in
 let singleton_subcascade_and_noop_grains_declared = true in
 let coherent_action_unit_roster_producer_verified = true in
+let cascade_reader_examples_reviewed = false in
+let cascade_reader_coherence_witness_contract = false in
+let reobserve_after_each_action_unit_ruled = false in
 let canonical_action_trial_model_instantiated = false in
 let authority_pinned_runtime_carrier_producer_verified = true in
 let three_trial_identity_chain_joins = true in
@@ -95,6 +98,9 @@ let profile_runtime_evidence =
   action_unit_outside_selected_cascade_refused &&
   singleton_subcascade_and_noop_grains_declared &&
   coherent_action_unit_roster_producer_verified &&
+  cascade_reader_examples_reviewed &&
+  cascade_reader_coherence_witness_contract &&
+  reobserve_after_each_action_unit_ruled &&
   canonical_action_trial_model_instantiated &&
   authority_pinned_runtime_carrier_producer_verified &&
   three_trial_identity_chain_joins &&
