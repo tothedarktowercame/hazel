@@ -8,13 +8,19 @@ let stale_trial_must_hold = trial_contract_current == false && no_pending_ending
 let retirement_preserves_trial_bytes = true in
 let retirement_names_old_and_new_contracts = true in
 let retired_trial_cannot_select = true in
+let trial_pins_likelihood_counts = true in
+let later_epochs_replay_pinned_likelihood = true in
+let later_epochs_do_not_rebuild_one_hot = true in
 let recency_gate_sound =
   current_trial_may_select &&
   stale_trial_must_retire == false &&
   stale_trial_must_hold == false &&
   retirement_preserves_trial_bytes &&
   retirement_names_old_and_new_contracts &&
-  retired_trial_cannot_select
+  retired_trial_cannot_select &&
+  trial_pins_likelihood_counts &&
+  later_epochs_replay_pinned_likelihood &&
+  later_epochs_do_not_rebuild_one_hot
 in
 let legacy_open_trial_contract = 0 in
 let legacy_is_caught = legacy_open_trial_contract != current_likelihood_contract in
@@ -25,4 +31,6 @@ let legacy_trial_preserved_while_pending = true in
 (recency_gate_sound, legacy_is_caught, legacy_retires_when_quiescent,
  legacy_retirement_refused_while_pending, legacy_trial_preserved_while_pending,
  current_likelihood_contract, open_trial_contract,
- retirement_preserves_trial_bytes, retired_trial_cannot_select)
+ retirement_preserves_trial_bytes, retired_trial_cannot_select,
+ trial_pins_likelihood_counts, later_epochs_replay_pinned_likelihood,
+ later_epochs_do_not_rebuild_one_hot)

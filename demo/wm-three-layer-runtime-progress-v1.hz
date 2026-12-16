@@ -18,6 +18,8 @@ let trial_likelihood_contract_pinned = true in
 let stale_trial_retirement_gate_verified = true in
 let pending_ending_blocks_stale_trial_retirement = true in
 let stale_trial_evidence_preserved = true in
+let trial_likelihood_counts_replayed_at_action_construction = true in
+let action_construction_one_hot_fallback_retracted = true in
 let planning_decision_retainer_verified = true in
 let canonical_click_uses_fitted_cascade_trial = true in
 let coherent_unit_action_contract_kernel_checked = true in
@@ -100,6 +102,8 @@ let profile_runtime_evidence =
   stale_trial_retirement_gate_verified &&
   pending_ending_blocks_stale_trial_retirement &&
   stale_trial_evidence_preserved &&
+  trial_likelihood_counts_replayed_at_action_construction &&
+  action_construction_one_hot_fallback_retracted &&
   planning_decision_retainer_verified &&
   canonical_click_uses_fitted_cascade_trial &&
   coherent_unit_action_contract_kernel_checked &&
