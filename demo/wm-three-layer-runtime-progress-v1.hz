@@ -6,6 +6,7 @@ let provenance_falsifiers_caught = true in
 let absent_carrier_is_refused = true in
 let profile_and_shadow_required_together = true in
 let selection_enaction_divergence_refused = true in
+let stale_or_unknown_observation_refused = true in
 let canonical_click_produces_carrier = false in
 let canonical_click_checks_before_effects = false in
 let runtime_certificate_kernel_checked = false in
@@ -18,6 +19,7 @@ let implementation_aligned =
   absent_carrier_is_refused &&
   profile_and_shadow_required_together &&
   selection_enaction_divergence_refused &&
+  stale_or_unknown_observation_refused &&
   canonical_click_produces_carrier &&
   canonical_click_checks_before_effects &&
   runtime_certificate_kernel_checked
@@ -26,5 +28,6 @@ in
  coupling_falsifiers_caught, provenance_falsifiers_caught,
  absent_carrier_is_refused, profile_and_shadow_required_together,
  selection_enaction_divergence_refused,
+ stale_or_unknown_observation_refused,
  canonical_click_produces_carrier, canonical_click_checks_before_effects,
  runtime_certificate_kernel_checked, implementation_aligned)
