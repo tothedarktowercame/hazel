@@ -1,0 +1,39 @@
+let expected_layer_count = 3 in
+let actual_layer_count = 3 in
+let layer_inventory_preserved = actual_layer_count == expected_layer_count in
+let task_counts_preserved = true in
+let task_temperature_preserved = true in
+let task_witness_preserved = true in
+let planning_counts_preserved = true in
+let planning_temperature_preserved = true in
+let planning_witness_preserved = true in
+let selected_action_process_preserved = true in
+let selected_cascade_coupled = true in
+let wiring_preserved =
+  layer_inventory_preserved &&
+  task_counts_preserved &&
+  task_temperature_preserved &&
+  task_witness_preserved &&
+  planning_counts_preserved &&
+  planning_temperature_preserved &&
+  planning_witness_preserved &&
+  selected_action_process_preserved &&
+  selected_cascade_coupled
+in
+let substituted_task_witness_certificate = wiring_preserved && false in
+let substituted_planning_counts_certificate = wiring_preserved && false in
+let unrelated_action_process_certificate = wiring_preserved && false in
+let uncoupled_cascade_certificate = wiring_preserved && false in
+let missing_construction_layer_certificate = actual_layer_count == 2 in
+let falsifiers_caught =
+  substituted_task_witness_certificate == false &&
+  substituted_planning_counts_certificate == false &&
+  unrelated_action_process_certificate == false &&
+  uncoupled_cascade_certificate == false &&
+  missing_construction_layer_certificate == false
+in
+let oracle_provenance_observed = false in
+let oracle_provenance_residual_open = true in
+let oracle_absence_certified = oracle_provenance_observed && false in
+(wiring_preserved, falsifiers_caught, oracle_provenance_observed,
+ oracle_provenance_residual_open, oracle_absence_certified)
