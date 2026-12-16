@@ -46,7 +46,7 @@ let canonical_click_consumes_layer_transition_learning = false in
 let canonical_click_produces_carrier = false in
 let canonical_click_checks_before_effects = false in
 let runtime_certificate_kernel_checked = false in
-let implementation_aligned =
+let profile_contract_evidence =
   lean_profile_pinned &&
   exact_three_layer_contract &&
   structural_falsifiers_caught &&
@@ -56,7 +56,9 @@ let implementation_aligned =
   profile_and_shadow_required_together &&
   selection_enaction_divergence_refused &&
   stale_or_unknown_observation_refused &&
-  stopping_evidence_bound_to_trial_and_test &&
+  stopping_evidence_bound_to_trial_and_test
+in
+let profile_runtime_evidence =
   three_receipt_profile_assembler &&
   typed_operator_turn_moves_inference &&
   accumulated_observation_support_migrated &&
@@ -66,7 +68,9 @@ let implementation_aligned =
   three_trial_identity_chain_joins &&
   profile_certificate_generator_kernel_checked &&
   profile_certificate_falsifiers_kernel_rejected &&
-  layer_transition_learning_contract &&
+  layer_transition_learning_contract
+in
+let clojure_effect_surface_evidence =
   runtime_surface_census_checker &&
   static_namespace_surface_derived &&
   dynamic_resolution_sites_classified &&
@@ -80,7 +84,9 @@ let implementation_aligned =
   autonomous_repair_actuation_retracted &&
   provenance_measurement_and_model_input_effects_classified &&
   recruitment_and_runtime_evidence_effects_classified &&
-  effect_gateways_and_dispositions_assigned &&
+  effect_gateways_and_dispositions_assigned
+in
+let shell_and_var_surface_evidence =
   canonical_shell_effect_candidates_derived &&
   canonical_shell_effect_review_ledger_exact &&
   qualified_click_wrapper_effects_classified &&
@@ -90,52 +96,21 @@ let implementation_aligned =
   canonical_static_var_review_ledger_exact &&
   dark_autonomous_repair_vars_retracted &&
   reachable_vars_and_effects_classified &&
-  canonical_runtime_surface_fully_classified &&
+  canonical_runtime_surface_fully_classified
+in
+let live_alignment_evidence =
   canonical_click_consumes_layer_transition_learning &&
   canonical_click_produces_carrier &&
   canonical_click_checks_before_effects &&
   runtime_certificate_kernel_checked
 in
-(exact_three_layer_contract, structural_falsifiers_caught,
- coupling_falsifiers_caught, provenance_falsifiers_caught,
- absent_carrier_is_refused, profile_and_shadow_required_together,
- selection_enaction_divergence_refused,
- stale_or_unknown_observation_refused,
- stopping_evidence_bound_to_trial_and_test,
- three_receipt_profile_assembler,
- typed_operator_turn_moves_inference,
- accumulated_observation_support_migrated,
- invalid_profile_cannot_invoke_effect,
- incomplete_profile_receipts_are_named,
- finite_source_pinned_layer_trial_producer,
- three_trial_identity_chain_joins,
- profile_certificate_generator_kernel_checked,
- profile_certificate_falsifiers_kernel_rejected,
- layer_transition_learning_contract,
- runtime_surface_census_checker,
- static_namespace_surface_derived,
- dynamic_resolution_sites_classified,
- state_changing_effect_candidates_derived,
- effect_review_ledger_exact,
- dark_self_heal_effects_retracted,
- tripwire_effects_classified_infrastructure,
- evidence_persistence_effects_classified_infrastructure,
- state_and_observation_store_effects_classified,
- orchestration_effects_classified,
- autonomous_repair_actuation_retracted,
- provenance_measurement_and_model_input_effects_classified,
- recruitment_and_runtime_evidence_effects_classified,
- effect_gateways_and_dispositions_assigned,
- canonical_shell_effect_candidates_derived,
- canonical_shell_effect_review_ledger_exact,
- qualified_click_wrapper_effects_classified,
- delegated_click_launcher_effects_classified,
- canonical_shell_effects_classified,
- canonical_static_var_candidates_derived,
- canonical_static_var_review_ledger_exact,
- dark_autonomous_repair_vars_retracted,
- reachable_vars_and_effects_classified,
- canonical_runtime_surface_fully_classified,
- canonical_click_consumes_layer_transition_learning,
- canonical_click_produces_carrier, canonical_click_checks_before_effects,
- runtime_certificate_kernel_checked, implementation_aligned)
+let implementation_aligned =
+  profile_contract_evidence &&
+  profile_runtime_evidence &&
+  clojure_effect_surface_evidence &&
+  shell_and_var_surface_evidence &&
+  live_alignment_evidence
+in
+(profile_contract_evidence, profile_runtime_evidence,
+ clojure_effect_surface_evidence, shell_and_var_surface_evidence,
+ live_alignment_evidence, implementation_aligned)
