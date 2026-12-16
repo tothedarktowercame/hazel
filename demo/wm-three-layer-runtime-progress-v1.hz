@@ -14,6 +14,7 @@ let accumulated_observation_support_migrated = true in
 let invalid_profile_cannot_invoke_effect = true in
 let incomplete_profile_receipts_are_named = true in
 let finite_source_pinned_layer_trial_producer = true in
+let three_trial_identity_chain_joins = true in
 let canonical_click_produces_carrier = false in
 let canonical_click_checks_before_effects = false in
 let runtime_certificate_kernel_checked = false in
@@ -34,6 +35,7 @@ let implementation_aligned =
   invalid_profile_cannot_invoke_effect &&
   incomplete_profile_receipts_are_named &&
   finite_source_pinned_layer_trial_producer &&
+  three_trial_identity_chain_joins &&
   canonical_click_produces_carrier &&
   canonical_click_checks_before_effects &&
   runtime_certificate_kernel_checked
@@ -50,5 +52,6 @@ in
  invalid_profile_cannot_invoke_effect,
  incomplete_profile_receipts_are_named,
  finite_source_pinned_layer_trial_producer,
+ three_trial_identity_chain_joins,
  canonical_click_produces_carrier, canonical_click_checks_before_effects,
  runtime_certificate_kernel_checked, implementation_aligned)
