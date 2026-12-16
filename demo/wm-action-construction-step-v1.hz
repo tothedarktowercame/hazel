@@ -1,0 +1,36 @@
+let lean_action_step_contract = true in
+let finite_generated_unit_roster_producer = true in
+let noop_candidate_present = true in
+let every_candidate_from_selected_cascade = true in
+let coapplication_requires_source_witness = true in
+let outside_occurrence_refused = true in
+let forged_selected_unit_refused = true in
+
+let canonical_action_trial_present = false in
+let action_counts_temperature_witness_present = false in
+let g_over_generated_units_present = false in
+let selected_unit_bound_to_enacted_members = false in
+let diagramprover_construction_receipt_present = false in
+
+let static_roster_ready =
+  lean_action_step_contract &&
+  finite_generated_unit_roster_producer &&
+  noop_candidate_present &&
+  every_candidate_from_selected_cascade &&
+  coapplication_requires_source_witness &&
+  outside_occurrence_refused &&
+  forged_selected_unit_refused
+in
+let runtime_action_layer_ready =
+  canonical_action_trial_present &&
+  action_counts_temperature_witness_present &&
+  g_over_generated_units_present &&
+  selected_unit_bound_to_enacted_members
+in
+let action_construction_greenlight =
+  static_roster_ready && runtime_action_layer_ready
+in
+(static_roster_ready,
+ runtime_action_layer_ready,
+ diagramprover_construction_receipt_present,
+ action_construction_greenlight)
