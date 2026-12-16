@@ -39,6 +39,7 @@ let delegated_click_launcher_effects_classified = true in
 let canonical_shell_effects_classified = true in
 let canonical_static_var_candidates_derived = true in
 let canonical_static_var_review_ledger_exact = true in
+let canonical_static_var_inventory_independently_pinned = true in
 let dark_autonomous_repair_vars_retracted = true in
 let stop_line_and_evidence_vars_classified = true in
 let retrieval_support_vars_classified = true in
@@ -106,6 +107,7 @@ let shell_and_var_surface_evidence =
   canonical_shell_effects_classified &&
   canonical_static_var_candidates_derived &&
   canonical_static_var_review_ledger_exact &&
+  canonical_static_var_inventory_independently_pinned &&
   dark_autonomous_repair_vars_retracted &&
   stop_line_and_evidence_vars_classified &&
   retrieval_support_vars_classified &&
