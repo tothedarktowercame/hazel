@@ -19,6 +19,9 @@ let profile_certificate_generator_kernel_checked = true in
 let profile_certificate_falsifiers_kernel_rejected = true in
 let layer_transition_learning_contract = true in
 let runtime_surface_census_checker = true in
+let static_namespace_surface_derived = true in
+let dynamic_resolution_sites_classified = false in
+let reachable_vars_and_effects_classified = false in
 let canonical_runtime_surface_fully_classified = false in
 let canonical_click_consumes_layer_transition_learning = false in
 let canonical_click_produces_carrier = false in
@@ -46,6 +49,9 @@ let implementation_aligned =
   profile_certificate_falsifiers_kernel_rejected &&
   layer_transition_learning_contract &&
   runtime_surface_census_checker &&
+  static_namespace_surface_derived &&
+  dynamic_resolution_sites_classified &&
+  reachable_vars_and_effects_classified &&
   canonical_runtime_surface_fully_classified &&
   canonical_click_consumes_layer_transition_learning &&
   canonical_click_produces_carrier &&
@@ -69,6 +75,9 @@ in
  profile_certificate_falsifiers_kernel_rejected,
  layer_transition_learning_contract,
  runtime_surface_census_checker,
+ static_namespace_surface_derived,
+ dynamic_resolution_sites_classified,
+ reachable_vars_and_effects_classified,
  canonical_runtime_surface_fully_classified,
  canonical_click_consumes_layer_transition_learning,
  canonical_click_produces_carrier, canonical_click_checks_before_effects,
