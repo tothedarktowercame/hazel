@@ -17,6 +17,8 @@ let finite_source_pinned_layer_trial_producer = true in
 let preselection_carrier_separated_from_completed_shadow = true in
 let preselection_carrier_structural_falsifiers_caught = true in
 let run_and_click_identities_bound_before_worker = true in
+let preselection_source_denominator_exact = true in
+let service_constructs_carrier_before_runner_resolution = true in
 let three_trial_identity_chain_joins = true in
 let profile_certificate_generator_kernel_checked = true in
 let profile_certificate_falsifiers_kernel_rejected = true in
@@ -87,6 +89,8 @@ let profile_runtime_evidence =
   preselection_carrier_separated_from_completed_shadow &&
   preselection_carrier_structural_falsifiers_caught &&
   run_and_click_identities_bound_before_worker &&
+  preselection_source_denominator_exact &&
+  service_constructs_carrier_before_runner_resolution &&
   three_trial_identity_chain_joins &&
   profile_certificate_generator_kernel_checked &&
   profile_certificate_falsifiers_kernel_rejected &&
