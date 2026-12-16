@@ -23,6 +23,8 @@ let static_namespace_surface_derived = true in
 let dynamic_resolution_sites_classified = true in
 let state_changing_effect_candidates_derived = true in
 let effect_review_ledger_exact = true in
+let dark_self_heal_effects_retracted = true in
+let tripwire_effects_classified_infrastructure = true in
 let effect_gateways_and_dispositions_assigned = false in
 let reachable_vars_and_effects_classified = false in
 let canonical_runtime_surface_fully_classified = false in
@@ -56,6 +58,8 @@ let implementation_aligned =
   dynamic_resolution_sites_classified &&
   state_changing_effect_candidates_derived &&
   effect_review_ledger_exact &&
+  dark_self_heal_effects_retracted &&
+  tripwire_effects_classified_infrastructure &&
   effect_gateways_and_dispositions_assigned &&
   reachable_vars_and_effects_classified &&
   canonical_runtime_surface_fully_classified &&
@@ -85,6 +89,8 @@ in
  dynamic_resolution_sites_classified,
  state_changing_effect_candidates_derived,
  effect_review_ledger_exact,
+ dark_self_heal_effects_retracted,
+ tripwire_effects_classified_infrastructure,
  effect_gateways_and_dispositions_assigned,
  reachable_vars_and_effects_classified,
  canonical_runtime_surface_fully_classified,
