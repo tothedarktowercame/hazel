@@ -33,6 +33,7 @@ let provenance_measurement_and_model_input_effects_classified = true in
 let recruitment_and_runtime_evidence_effects_classified = true in
 let effect_gateways_and_dispositions_assigned = true in
 let canonical_shell_effect_candidates_derived = true in
+let canonical_shell_effect_review_ledger_exact = true in
 let canonical_shell_effects_classified = false in
 let reachable_vars_and_effects_classified = false in
 let canonical_runtime_surface_fully_classified = false in
@@ -76,6 +77,7 @@ let implementation_aligned =
   recruitment_and_runtime_evidence_effects_classified &&
   effect_gateways_and_dispositions_assigned &&
   canonical_shell_effect_candidates_derived &&
+  canonical_shell_effect_review_ledger_exact &&
   canonical_shell_effects_classified &&
   reachable_vars_and_effects_classified &&
   canonical_runtime_surface_fully_classified &&
@@ -115,6 +117,7 @@ in
  recruitment_and_runtime_evidence_effects_classified,
  effect_gateways_and_dispositions_assigned,
  canonical_shell_effect_candidates_derived,
+ canonical_shell_effect_review_ledger_exact,
  canonical_shell_effects_classified,
  reachable_vars_and_effects_classified,
  canonical_runtime_surface_fully_classified,
