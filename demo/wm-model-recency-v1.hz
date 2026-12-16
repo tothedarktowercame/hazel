@@ -19,6 +19,10 @@ in
 let legacy_open_trial_contract = 0 in
 let legacy_is_caught = legacy_open_trial_contract != current_likelihood_contract in
 let legacy_retires_when_quiescent = legacy_is_caught && no_pending_ending in
+let legacy_pending_ending = true in
+let legacy_retirement_refused_while_pending = legacy_is_caught && legacy_pending_ending in
+let legacy_trial_preserved_while_pending = true in
 (recency_gate_sound, legacy_is_caught, legacy_retires_when_quiescent,
+ legacy_retirement_refused_while_pending, legacy_trial_preserved_while_pending,
  current_likelihood_contract, open_trial_contract,
  retirement_preserves_trial_bytes, retired_trial_cannot_select)

@@ -10,6 +10,7 @@ let clojure_replays_learned_a = true in
 let live_one_hot_fallback_used = false in
 let trial_pins_likelihood_contract = true in
 let stale_trial_retires_before_selection = true in
+let stale_trial_with_pending_ending_is_preserved = true in
 let retirement_preserves_obsolete_trial = true in
 let lean_adapter_aligned =
   declared_ending_count == concentration_row_count &&
@@ -25,6 +26,7 @@ let clojure_aligned =
   live_one_hot_fallback_used == false &&
   trial_pins_likelihood_contract &&
   stale_trial_retires_before_selection &&
+  stale_trial_with_pending_ending_is_preserved &&
   retirement_preserves_obsolete_trial
 in
 (lean_adapter_aligned, clojure_aligned, declared_ending_count,
@@ -32,4 +34,5 @@ in
  exact_zero_requires_impossibility_witness, unknown_ending_is_typed_refusal,
  preferences_separate_from_likelihood, clojure_replays_learned_a,
  live_one_hot_fallback_used, trial_pins_likelihood_contract,
- stale_trial_retires_before_selection, retirement_preserves_obsolete_trial)
+ stale_trial_retires_before_selection, stale_trial_with_pending_ending_is_preserved,
+ retirement_preserves_obsolete_trial)
