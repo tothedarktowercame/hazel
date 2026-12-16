@@ -5,6 +5,9 @@ let every_candidate_from_selected_cascade = true in
 let coapplication_requires_source_witness = true in
 let outside_occurrence_refused = true in
 let forged_selected_unit_refused = true in
+let action_construction_adapter_present = true in
+let planning_score_reuse_refused = true in
+let selected_enacted_divergence_refused = true in
 
 let canonical_action_trial_present = false in
 let action_counts_temperature_witness_present = false in
@@ -19,7 +22,10 @@ let static_roster_ready =
   every_candidate_from_selected_cascade &&
   coapplication_requires_source_witness &&
   outside_occurrence_refused &&
-  forged_selected_unit_refused
+  forged_selected_unit_refused &&
+  action_construction_adapter_present &&
+  planning_score_reuse_refused &&
+  selected_enacted_divergence_refused
 in
 let runtime_action_layer_ready =
   canonical_action_trial_present &&
