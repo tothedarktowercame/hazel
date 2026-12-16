@@ -1,6 +1,8 @@
 let snapshot_valid = true in
-let entry_count = 6 in
+let entry_count = 7 in
 let hazel_pins_valid = true in
 let lean_declarations_present = true in
 let reductions_declared = true in
-(snapshot_valid, entry_count, hazel_pins_valid, lean_declarations_present, reductions_declared)
+let startup_likelihood_entry_present = true in
+(snapshot_valid, entry_count, hazel_pins_valid, lean_declarations_present,
+ reductions_declared, startup_likelihood_entry_present)

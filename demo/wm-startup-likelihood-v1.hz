@@ -1,0 +1,27 @@
+let declared_ending_count = 4 in
+let concentration_row_count = 4 in
+let every_declared_cell_positive = true in
+let rows_normalized_after_projection = true in
+let unseen_declared_ending_has_support = true in
+let exact_zero_requires_impossibility_witness = true in
+let unknown_ending_is_typed_refusal = true in
+let preferences_separate_from_likelihood = true in
+let clojure_replays_learned_a = true in
+let live_one_hot_fallback_used = false in
+let lean_adapter_aligned =
+  declared_ending_count == concentration_row_count &&
+  every_declared_cell_positive &&
+  rows_normalized_after_projection &&
+  unseen_declared_ending_has_support &&
+  exact_zero_requires_impossibility_witness &&
+  unknown_ending_is_typed_refusal &&
+  preferences_separate_from_likelihood
+in
+let clojure_aligned =
+  clojure_replays_learned_a && live_one_hot_fallback_used == false
+in
+(lean_adapter_aligned, clojure_aligned, declared_ending_count,
+ every_declared_cell_positive, unseen_declared_ending_has_support,
+ exact_zero_requires_impossibility_witness, unknown_ending_is_typed_refusal,
+ preferences_separate_from_likelihood, clojure_replays_learned_a,
+ live_one_hot_fallback_used)
