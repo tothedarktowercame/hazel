@@ -1,0 +1,21 @@
+let tied_minimum = true in
+let initial_budget = 2 in
+let first_family_digest = "family-0" in
+let refined_family_digest = "family-1" in
+let refinement_operation = "extend" in
+let refinement_receipt_present = true in
+let family_changed = first_family_digest != refined_family_digest in
+let must_refine = tied_minimum && initial_budget > 0 in
+let first_step_legal =
+  must_refine &&
+  refinement_operation == "extend" &&
+  refinement_receipt_present &&
+  family_changed
+in
+let remaining_budget = initial_budget - 1 in
+let successor_has_strict_winner = true in
+let selected_after_refinement = first_step_legal && successor_has_strict_winner in
+let stopping_on_first_tie_is_legal = tied_minimum && initial_budget == 0 in
+let unchanged_refinement_is_legal = first_family_digest == refined_family_digest in
+(must_refine, first_step_legal, remaining_budget, selected_after_refinement,
+ stopping_on_first_tie_is_legal, unchanged_refinement_is_legal)
