@@ -1,53 +1,69 @@
 == case 1: tools lists the structural tools ==
-{"status":"tools","revision":0,"path_semantics":"A path may be a named let binding. update_definition replaces that binding's right-hand-side expression; update_body replaces its continuation after `in`. Use update_definition to fill `let hole_id = ¿ in ...`.","tools":[{"name":"update_definition","args":["path","code"],"effect":"Replace a named binding's definition/RHS; this is the supported way to fill a named let-hole.","example":"{\"op\":\"step\",\"expected_revision\":\"next\",\"tool\":\"update_definition\",\"args\":{\"path\":\"r2_certificate\",\"code\":\"\\\"cert-id\\\"\"}}"},{"name":"update_body","args":["path","code"],"effect":"Replace the continuation/body after the named binding; it does not fill that binding's RHS hole.","example":"{\"op\":\"step\",\"expected_revision\":0,\"tool\":\"update_body\",\"args\":{\"path\":\"binding_name\",\"code\":\"result\"}}"},{"name":"update_pattern","args":["path","code"],"effect":"Replace a structural pattern.","example":"step with path and code"},{"name":"update_binding_clause","args":["path","code"],"effect":"Replace a complete binding clause.","example":"step with path and code"},{"name":"insert_before","args":["path","code"],"effect":"Insert code before the binding at a path.","example":"step with path and code"},{"name":"insert_after","args":["path","code"],"effect":"Insert code after the binding at a path.","example":"step with path and code"},{"name":"delete_body","args":["path"],"effect":"Delete a structural body.","example":"step with path"},{"name":"delete_binding_clause","args":["path"],"effect":"Delete a complete binding clause.","example":"step with path"}]}
+{"status":"tools","revision":0,"path_semantics":"A path may be a named let binding. update_definition replaces that binding's right-hand-side expression; update_body replaces its continuation after `in`. Use update_definition to fill `let hole_id = ¿ in ...`.","tools":[{"name":"fill_hole","args":["hole","code"],"effect":"Fill any hole by its ordinal in the observation's `holes` list (expression, pattern or type; nested or unnamed). The ordinal is valid only at the revision it was observed at. New holes and type errors in the code are allowed; code that is not a whole term is refused with incomplete_fill.","example":"{\"op\":\"step\",\"expected_revision\":0,\"tool\":\"fill_hole\",\"args\":{\"hole\":1,\"code\":\"x + 1\"}}"},{"name":"update_definition","args":["path","code"],"effect":"Replace a named binding's definition/RHS; this is the supported way to fill a named let-hole.","example":"{\"op\":\"step\",\"expected_revision\":\"next\",\"tool\":\"update_definition\",\"args\":{\"path\":\"r2_certificate\",\"code\":\"\\\"cert-id\\\"\"}}"},{"name":"update_body","args":["path","code"],"effect":"Replace the continuation/body after the named binding; it does not fill that binding's RHS hole.","example":"{\"op\":\"step\",\"expected_revision\":0,\"tool\":\"update_body\",\"args\":{\"path\":\"binding_name\",\"code\":\"result\"}}"},{"name":"update_pattern","args":["path","code"],"effect":"Replace a structural pattern.","example":"step with path and code"},{"name":"update_binding_clause","args":["path","code"],"effect":"Replace a complete binding clause.","example":"step with path and code"},{"name":"insert_before","args":["path","code"],"effect":"Insert code before the binding at a path.","example":"step with path and code"},{"name":"insert_after","args":["path","code"],"effect":"Insert code after the binding at a path.","example":"step with path and code"},{"name":"delete_body","args":["path"],"effect":"Delete a structural body.","example":"step with path"},{"name":"delete_binding_clause","args":["path"],"effect":"Delete a complete binding clause.","example":"step with path"}]}
 == case 2: look reports the open named hole ==
-{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"open_holes":true}
+{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":22,"expected":"?","scope":[]}],"open_holes":true}
 == case 3: update_definition at revision 0 fills the hole ==
 == case 4: stale expected_revision 0 is refused; look shows revision 1 unchanged ==
-{"status":"accepted","revision":1,"program":"let certificate_id = \"cert-id\" in certificate_id","value":"\"cert-id\"","open":[],"open_holes":false}
+{"status":"accepted","revision":1,"program":"let certificate_id = \"cert-id\" in certificate_id","value":"\"cert-id\"","open":[],"holes":[],"open_holes":false}
 {"status":"refused","revision":1,"code":"revision_conflict","message":"expected_revision does not match the live session"}
-{"status":"looked","revision":1,"program":"let certificate_id = \"cert-id\" in certificate_id","value":"\"cert-id\"","open":[],"open_holes":false}
+{"status":"looked","revision":1,"program":"let certificate_id = \"cert-id\" in certificate_id","value":"\"cert-id\"","open":[],"holes":[],"open_holes":false}
 == case 5: expected_revision "next" follows the live revision (r0, then r1) ==
-{"status":"accepted","revision":1,"program":"let certificate_id = \"cert-id\" in certificate_id","value":"\"cert-id\"","open":[],"open_holes":false}
-{"status":"accepted","revision":2,"program":"let certificate_id = \"cert-id\" in 1","value":"1","open":[],"open_holes":false}
+{"status":"accepted","revision":1,"program":"let certificate_id = \"cert-id\" in certificate_id","value":"\"cert-id\"","open":[],"holes":[],"open_holes":false}
+{"status":"accepted","revision":2,"program":"let certificate_id = \"cert-id\" in 1","value":"1","open":[],"holes":[],"open_holes":false}
 == case 6: a nested hole is open by its structural path, fillable by update_definition ==
-{"status":"looked","revision":0,"program":"let nested = let inner = ¿ in inner in nested","value":"?","open":["nested/inner"],"open_holes":true}
-{"status":"accepted","revision":1,"program":"let nested = let inner = 42 in inner in nested","value":"42","open":[],"open_holes":false}
+{"status":"looked","revision":0,"program":"let nested = let inner = ¿ in inner in nested","value":"?","open":["nested/inner"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":26,"expected":"?","scope":[]}],"open_holes":true}
+{"status":"accepted","revision":1,"program":"let nested = let inner = 42 in inner in nested","value":"42","open":[],"holes":[],"open_holes":false}
 == case 7: a malformed JSON line is refused and the session continues ==
 {"status":"refused","revision":0,"code":"invalid_json","message":"Could not decode command"}
-{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"open_holes":true}
+{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":22,"expected":"?","scope":[]}],"open_holes":true}
 == case 8: a source needing parser recovery yields one JSON row, clean stdout ==
-{"status":"looked","revision":0,"program":"(¿","value":"?","open":[],"open_holes":true}
+{"status":"looked","revision":0,"program":"(¿","value":"?","open":[],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":2,"expected":"?","scope":[]}],"open_holes":true}
 == case 9: an operator hole is preserved in the printed program ==
-{"status":"looked","revision":0,"program":"1 ⧖ 2","value":"2","open":[],"open_holes":true}
+{"status":"looked","revision":0,"program":"1 ⧖ 2","value":"2","open":[],"holes":[],"open_holes":true}
 == case 10: two named let holes on one line are both listed ==
-{"status":"looked","revision":0,"program":"let first = ¿ in let second = ¿ in second","value":"?","open":["first","second"],"open_holes":true}
+{"status":"looked","revision":0,"program":"let first = ¿ in let second = ¿ in second","value":"?","open":["first","second"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":13,"expected":"?","scope":[]},{"ordinal":1,"sort":"expression","line":1,"column":31,"expected":"?","scope":[{"name":"first","type":"?"}]}],"open_holes":true}
 == case 11: a hole marker inside a string literal is not an open hole ==
-{"status":"looked","revision":0,"program":"\"¿\"","value":"\"¿\"","open":[],"open_holes":false}
+{"status":"looked","revision":0,"program":"\"¿\"","value":"\"¿\"","open":[],"holes":[],"open_holes":false}
 == case 12: a hole marker inside a comment is not an open hole ==
-{"status":"looked","revision":0,"program":"# ¿ #\n1","value":"1","open":[],"open_holes":false}
+{"status":"looked","revision":0,"program":"# ¿ #\n1","value":"1","open":[],"holes":[],"open_holes":false}
 == case 13: stdin is answered line by line (streaming) ==
 streaming: look + multibyte fill answered line by line; EOF exits 0
 == case 14: a non-terminating program is bounded, the session continues ==
-{"status":"looked","revision":0,"program":"let loop = fun x -> loop(x) in loop(1)","value":"Evaluation timed out","open":[],"open_holes":false}
-{"status":"accepted","revision":1,"program":"let loop = fun x -> x in loop(1)","value":"1","open":[],"open_holes":false}
+{"status":"looked","revision":0,"program":"let loop = fun x -> loop(x) in loop(1)","value":"Evaluation timed out","open":[],"holes":[],"open_holes":false}
+{"status":"accepted","revision":1,"program":"let loop = fun x -> x in loop(1)","value":"1","open":[],"holes":[],"open_holes":false}
 == case 15: insert_before/insert_after without a path are refused with invalid_tool_call ==
 {"status":"refused","revision":0,"code":"invalid_tool_call","message":"insert_before and insert_after require a `path` (a binding's name path); the headless session has no program-boundary insertion"}
 {"status":"refused","revision":0,"code":"invalid_tool_call","message":"insert_before and insert_after require a `path` (a binding's name path); the headless session has no program-boundary insertion"}
-{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"open_holes":true}
+{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":22,"expected":"?","scope":[]}],"open_holes":true}
 == case 16: a non-positive HAZEL_SESSION_STEP_LIMIT falls back to the default budget ==
-{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"open_holes":true}
-{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"open_holes":true}
+{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":22,"expected":"?","scope":[]}],"open_holes":true}
+{"status":"looked","revision":0,"program":"let certificate_id = ¿ in certificate_id","value":"?","open":["certificate_id"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":22,"expected":"?","scope":[]}],"open_holes":true}
 == case 17: shadowed let holes are listed by occurrence-qualified paths, each fillable ==
-{"status":"looked","revision":0,"program":"let x = ¿ in let x = ¿ in x","value":"?","open":["x#1","x#2"],"open_holes":true}
-{"status":"accepted","revision":1,"program":"let x = 1 in let x = ¿ in x","value":"?","open":["x#2"],"open_holes":true}
-{"status":"accepted","revision":2,"program":"let x = 1 in let x = 2 in x","value":"2","open":[],"open_holes":false}
+{"status":"looked","revision":0,"program":"let x = ¿ in let x = ¿ in x","value":"?","open":["x#1","x#2"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":9,"expected":"?","scope":[]},{"ordinal":1,"sort":"expression","line":1,"column":22,"expected":"?","scope":[{"name":"x","type":"?"}]}],"open_holes":true}
+{"status":"accepted","revision":1,"program":"let x = 1 in let x = ¿ in x","value":"?","open":["x#2"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":22,"expected":"?","scope":[{"name":"x","type":"Int"}]}],"open_holes":true}
+{"status":"accepted","revision":2,"program":"let x = 1 in let x = 2 in x","value":"2","open":[],"holes":[],"open_holes":false}
 == case 18: a shadowed name with only the inner binding open lists its occurrence path ==
-{"status":"looked","revision":0,"program":"let x = 1 in let x = ¿ in x","value":"?","open":["x#2"],"open_holes":true}
-{"status":"accepted","revision":1,"program":"let x = 1 in let x = 2 in x","value":"2","open":[],"open_holes":false}
+{"status":"looked","revision":0,"program":"let x = 1 in let x = ¿ in x","value":"?","open":["x#2"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":22,"expected":"?","scope":[{"name":"x","type":"Int"}]}],"open_holes":true}
+{"status":"accepted","revision":1,"program":"let x = 1 in let x = 2 in x","value":"2","open":[],"holes":[],"open_holes":false}
 == case 19: an explicit ? hole counts as open ==
-{"status":"looked","revision":0,"program":"?","value":"?","open":[],"open_holes":true}
+{"status":"looked","revision":0,"program":"?","value":"?","open":[],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":1,"expected":"?","scope":[]}],"open_holes":true}
 == case 20: a named let whose right-hand side is an explicit ? hole ==
-{"status":"looked","revision":0,"program":"let x = ? in x","value":"?","open":["x"],"open_holes":true}
+{"status":"looked","revision":0,"program":"let x = ? in x","value":"?","open":["x"],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":9,"expected":"?","scope":[]}],"open_holes":true}
 == case 21: a question mark inside a string literal is not an open hole ==
-{"status":"looked","revision":0,"program":"\"?\"","value":"\"?\"","open":[],"open_holes":false}
+{"status":"looked","revision":0,"program":"\"?\"","value":"\"?\"","open":[],"holes":[],"open_holes":false}
+== case 22: every hole is listed with its expected type and scope; a ¿ in a string is not a hole ==
+== case 23: fill_hole fills nested and unnamed holes by ordinal; stale and missing ordinals are refused ==
+{"status":"looked","revision":0,"program":"let g = fun (x : Int) -> ¿ in\nlet s = \"¿\" in\n(g(¿), ¿)","value":"(?, ?)","open":[],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":26,"expected":"?","scope":[{"name":"g","type":"Int -> ?"},{"name":"x","type":"Int"}]},{"ordinal":1,"sort":"expression","line":3,"column":4,"expected":"Int","scope":[{"name":"g","type":"Int -> ?"},{"name":"s","type":"String"}]},{"ordinal":2,"sort":"expression","line":3,"column":8,"expected":"?","scope":[{"name":"g","type":"Int -> ?"},{"name":"s","type":"String"}]}],"open_holes":true}
+{"status":"accepted","revision":1,"program":"let g = fun (x : Int) -> ¿ in\nlet s = \"¿\" in\n(g(41), ¿)","value":"(?, ?)","open":[],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":26,"expected":"?","scope":[{"name":"g","type":"Int -> ?"},{"name":"x","type":"Int"}]},{"ordinal":1,"sort":"expression","line":3,"column":9,"expected":"?","scope":[{"name":"g","type":"Int -> ?"},{"name":"s","type":"String"}]}],"open_holes":true}
+{"status":"refused","revision":1,"code":"revision_conflict","message":"expected_revision does not match the live session"}
+{"status":"accepted","revision":2,"program":"let g = fun (x : Int) -> x + 1 in\nlet s = \"¿\" in\n(g(41), ¿)","value":"(42, ?)","open":[],"holes":[{"ordinal":0,"sort":"expression","line":3,"column":9,"expected":"?","scope":[{"name":"g","type":"Int -> Int"},{"name":"s","type":"String"}]}],"open_holes":true}
+{"status":"refused","revision":2,"code":"no_such_hole","message":"no hole with that ordinal at this revision"}
+{"status":"accepted","revision":3,"program":"let g = fun (x : Int) -> x + 1 in\nlet s = \"¿\" in\n(g(41), \"done\")","value":"(42, \"done\")","open":[],"holes":[],"open_holes":false}
+== case 24: code that is not a whole term is refused; an incomplete term is kept with its new hole ==
+{"status":"refused","revision":0,"code":"incomplete_fill","message":"the code is not a whole term (unmatched delimiter or keyword)"}
+{"status":"accepted","revision":1,"program":"let a = 1 +¿ in a","value":"1 + ?","open":[],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":12,"expected":"Int","scope":[]}],"open_holes":true}
+== case 25: a type hole is listed (no expected type) and can be filled ==
+{"status":"looked","revision":0,"program":"let x : ¿ = 1 in x","value":"1","open":[],"holes":[{"ordinal":0,"sort":"type","line":1,"column":9,"expected":null,"scope":[]}],"open_holes":true}
+{"status":"accepted","revision":1,"program":"let x : Int = 1 in x","value":"1","open":[],"holes":[],"open_holes":false}
+== case 26: a shadowed variable appears once in scope, with its innermost type ==
+{"status":"looked","revision":0,"program":"let y = 1 in let y = \"s\" in ¿","value":"?","open":[],"holes":[{"ordinal":0,"sort":"expression","line":1,"column":29,"expected":"?","scope":[{"name":"y","type":"String"}]}],"open_holes":true}

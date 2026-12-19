@@ -108,3 +108,16 @@ session "$DIR/room_qlet.hz" "$DIR/look.ndjson"
 
 echo "== case 21: a question mark inside a string literal is not an open hole =="
 session "$DIR/room_qstring.hz" "$DIR/look.ndjson"
+
+echo "== case 22: every hole is listed with its expected type and scope; a ¿ in a string is not a hole =="
+echo "== case 23: fill_hole fills nested and unnamed holes by ordinal; stale and missing ordinals are refused =="
+session "$DIR/room_holes.hz" "$DIR/fill_holes.ndjson"
+
+echo "== case 24: code that is not a whole term is refused; an incomplete term is kept with its new hole =="
+session "$DIR/room_one.hz" "$DIR/fill_shape.ndjson"
+
+echo "== case 25: a type hole is listed (no expected type) and can be filled =="
+session "$DIR/room_type.hz" "$DIR/fill_type.ndjson"
+
+echo "== case 26: a shadowed variable appears once in scope, with its innermost type =="
+session "$DIR/room_shadow_scope.hz" "$DIR/look.ndjson"

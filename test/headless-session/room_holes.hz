@@ -1,0 +1,3 @@
+let g = fun (x : Int) -> ¿ in
+let s = "¿" in
+(g(¿), ¿)

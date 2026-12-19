@@ -185,7 +185,9 @@ Hazel's statics sees, in printed order (line, then column, both 1-based):
 `expected` is the type the surrounding program expects there (Hazel's `ana`;
 `?` when nothing is expected; `null` for a type hole). `scope` lists the
 user-bound variables in scope at the hole, innermost binding per name, outermost
-first; builtins are omitted. A `¿` inside a string literal is not a hole.
+first; builtins are omitted. A `¿` inside a string literal is not a hole. Operator holes
+(`1 ⧖ 2`) make `open_holes` true but are not listed in `holes`: statics has no
+term there for `fill_hole` to replace.
 
 `fill_hole` fills any of them, including nested and unnamed holes that have no
 binding path:

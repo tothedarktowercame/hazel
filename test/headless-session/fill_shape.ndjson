@@ -1,0 +1,2 @@
+{"op":"step","expected_revision":0,"tool":"fill_hole","args":{"hole":0,"code":") in 5"}}
+{"op":"step","expected_revision":0,"tool":"fill_hole","args":{"hole":0,"code":"1 +"}}

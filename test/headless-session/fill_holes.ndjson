@@ -1,0 +1,6 @@
+{"op":"look"}
+{"op":"step","expected_revision":0,"tool":"fill_hole","args":{"hole":1,"code":"41"}}
+{"op":"step","expected_revision":0,"tool":"fill_hole","args":{"hole":0,"code":"x + 1"}}
+{"op":"step","expected_revision":1,"tool":"fill_hole","args":{"hole":0,"code":"x + 1"}}
+{"op":"step","expected_revision":2,"tool":"fill_hole","args":{"hole":5,"code":"1"}}
+{"op":"step","expected_revision":2,"tool":"fill_hole","args":{"hole":0,"code":"\"done\""}}
