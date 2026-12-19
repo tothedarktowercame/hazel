@@ -160,6 +160,111 @@ let bounded_value = term =>
   | LimitedCompleted((value, _)) => Print.print(value)
   };
 
+/* Every hole Hazel's statics sees, in printed (row, column) order, with
+ * the expected type and the user-bound variables in scope.  Ids are not
+ * reported: they are regenerated on every reparse, so a replay in another
+ * process would not reproduce them.  The ordinal at a revision is the
+ * address; the revision check refuses it once the program has changed. */
+let holes_of = zipper => {
+  open Language;
+  let info_map = Haz3lcore.CompositionGo.Public.mk_statics(zipper);
+  let segment = Haz3lcore.Zipper.unselect_and_zip(~erase_buffer=true, zipper);
+  let measured =
+    Haz3lcore.Measured.of_segment(
+      segment,
+      Haz3lcore.ProjectorCore.Shape.Map.empty,
+      Util.Id.Map.empty,
+    );
+  let user_bound = (entry_id: Util.Id.t) =>
+    Option.is_some(Util.Id.Map.find(info_map, entry_id));
+  /* Innermost binding first in ctx.entries; keep only that one per name
+   * (shadowed bindings are not in scope), then list outermost first. */
+  let scope = (ctx: Ctx.t) =>
+    List.filter_map(ctx.entries, ~f=entry =>
+      switch (entry) {
+      | Ctx.VarEntry({name, id, typ, _}) when user_bound(id) =>
+        Some((name, typ))
+      | _ => None
+      }
+    )
+    |> List.fold(~init=[], ~f=(kept, (name, typ)) =>
+         List.Assoc.mem(kept, ~equal=String.equal, name)
+           ? kept : kept @ [(name, typ)]
+       )
+    |> List.rev
+    |> List.map(~f=((name, typ)) =>
+         `Assoc([
+           ("name", `String(name)),
+           ("type", `String(Typ.pretty_print(typ))),
+         ])
+       );
+  let holes =
+    Util.Id.Map.to_alist(info_map)
+    |> List.filter_map(~f=((key, info)) => {
+         let id = Info.id_of(info);
+         if (!Util.Id.equal(key, id)) {
+           None;
+         } else {
+           let found =
+             switch (info) {
+             | Info.InfoExp({user_term, ana, ctx, _}) =>
+               switch (Exp.term_of(user_term)) {
+               | EmptyHole =>
+                 Some(("expression", Some(Typ.pretty_print(ana)), ctx))
+               | _ => None
+               }
+             | Info.InfoPat({user_term, ana, ctx, _}) =>
+               switch (Pat.term_of(user_term)) {
+               | EmptyHole =>
+                 Some(("pattern", Some(Typ.pretty_print(ana)), ctx))
+               | _ => None
+               }
+             | Info.InfoTyp({user_term, ctx, _}) =>
+               switch (Typ.term_of(user_term)) {
+               | Unknown(Hole(EmptyHole)) => Some(("type", None, ctx))
+               | _ => None
+               }
+             | _ => None
+             };
+           switch (found, Haz3lcore.Measured.find_by_id(id, measured)) {
+           | (Some((sort, expected, ctx)), Some({origin, _})) =>
+             Some((
+               (origin.row, origin.col),
+               sort,
+               expected,
+               scope(ctx),
+               id,
+             ))
+           | _ => None
+           };
+         };
+       })
+    |> List.sort(~compare=((a, _, _, _, _), (b, _, _, _, _)) =>
+         Tuple2.compare(~cmp1=Int.compare, ~cmp2=Int.compare, a, b)
+       );
+  holes;
+};
+
+let hole_infos = zipper =>
+  List.mapi(
+    holes_of(zipper),
+    ~f=(ordinal, ((row, col), sort, expected, scope, _id)) =>
+    `Assoc([
+      ("ordinal", `Int(ordinal)),
+      ("sort", `String(sort)),
+      ("line", `Int(row + 1)),
+      ("column", `Int(col + 1)),
+      (
+        "expected",
+        switch (expected) {
+        | Some(ty) => `String(ty)
+        | None => `Null
+        },
+      ),
+      ("scope", `List(scope)),
+    ])
+  );
+
 let observation = (~revision, ~status, zipper) => {
   let program = program_of(zipper);
   let open_names = open_let_holes(zipper);
@@ -171,6 +276,7 @@ let observation = (~revision, ~status, zipper) => {
     ("program", `String(program)),
     ("value", `String(value)),
     ("open", `List(List.map(open_names, ~f=name => `String(name)))),
+    ("holes", `List(hole_infos(zipper))),
     ("open_holes", `Bool(has_open_holes(zipper))),
   ]);
 };
@@ -208,6 +314,14 @@ let tool_catalog = revision =>
     (
       "tools",
       `List([
+        tool(
+          ~name="fill_hole",
+          ~args=["hole", "code"],
+          ~effect=
+            "Fill any hole by its ordinal in the observation's `holes` list (expression, pattern or type; nested or unnamed). The ordinal is valid only at the revision it was observed at. New holes and type errors in the code are allowed; code that is not a whole term is refused with incomplete_fill.",
+          ~example=
+            "{\"op\":\"step\",\"expected_revision\":0,\"tool\":\"fill_hole\",\"args\":{\"hole\":1,\"code\":\"x + 1\"}}",
+        ),
         tool(
           ~name="update_definition",
           ~args=["path", "code"],
@@ -263,6 +377,109 @@ let tool_catalog = revision =>
       ]),
     ),
   ]);
+
+/* Fill the ordinal-th hole (in `holes` order) with code: move the caret to
+ * that hole with Hazel's own TileId goal, then paste, as a user would.
+ * Hazel keeps incomplete and ill-typed programs, so a fill may leave new
+ * holes or type errors; those are reported in the observation.  A fill
+ * whose code is not a whole term (an unmatched delimiter or a stray `in`)
+ * would reshape the program around the hole instead, so it is refused. */
+let rec incomplete_tiles = (segment: Haz3lcore.Segment.t) =>
+  List.fold(segment, ~init=0, ~f=(n, piece) =>
+    switch (piece) {
+    | Haz3lcore.Piece.Tile(t) =>
+      n
+      + (Haz3lcore.Tile.is_complete(t) ? 0 : 1)
+      + List.sum((module Int), t.children, ~f=incomplete_tiles)
+    | _ => n
+    }
+  );
+
+let incomplete_tiles_of = zipper =>
+  incomplete_tiles(
+    Haz3lcore.Zipper.unselect_and_zip(~erase_buffer=true, zipper),
+  );
+
+let perform = (zipper, action: Haz3lcore.Action.t) => {
+  let settings = Language.CoreSettings.on;
+  let term = Haz3lcore.MakeTerm.from_zip_for_sem(zipper, ~root=Exp).term;
+  let statics =
+    Haz3lcore.CachedStatics.init_from_term(
+      ~settings,
+      ~is_dynamic_term=true,
+      term,
+    );
+  Haz3lcore.Perform.go(
+    ~settings,
+    ~statics,
+    ~syntax=Haz3lcore.CachedSyntax.init(zipper),
+    ~root=Exp,
+    action,
+    {
+      zipper,
+      col_target: None,
+    },
+  );
+};
+
+let fill_hole = (~revision, ~args, zipper) => {
+  let ordinal = int_field("hole", args);
+  let code = string_field("code", args);
+  switch (ordinal, code) {
+  | (Some(k), Some(code)) =>
+    switch (List.nth(holes_of(zipper), k)) {
+    | None =>
+      `Refused(
+        refusal(
+          ~revision,
+          ~code="no_such_hole",
+          ~message="no hole with that ordinal at this revision",
+        ),
+      )
+    | Some((_, _, _, _, id)) =>
+      switch (perform(zipper, Move(Goal(TileId(id))))) {
+      | Error(_) =>
+        `Refused(
+          refusal(
+            ~revision,
+            ~code="edit_rejected",
+            ~message="Hazel could not move to that hole",
+          ),
+        )
+      | Ok(at_hole) =>
+        switch (perform(at_hole, Paste(code))) {
+        | Ok(next)
+            when incomplete_tiles_of(next) > incomplete_tiles_of(zipper) =>
+          `Refused(
+            refusal(
+              ~revision,
+              ~code="incomplete_fill",
+              ~message=
+                "the code is not a whole term (unmatched delimiter or keyword)",
+            ),
+          )
+        | Ok(next) => `Accepted(next)
+        | Error(_) =>
+          `Refused(
+            refusal(
+              ~revision,
+              ~code="edit_rejected",
+              ~message="Hazel rejected the code for that hole",
+            ),
+          )
+        }
+      }
+    }
+  | _ =>
+    `Refused(
+      refusal(
+        ~revision,
+        ~code="invalid_tool_call",
+        ~message="fill_hole requires args {hole: int, code: string}",
+      ),
+    )
+  };
+};
 
 let apply_tool = (~revision, ~tool, ~args, zipper) => {
   Haz3lcore.CompositionUtils.(
@@ -352,7 +569,11 @@ let process_command_line = ((revision, zipper), line) =>
       | Some(`Int(_)) =>
         switch (string_field("tool", command), field("args", command)) {
         | (Some(tool), Some(args)) =>
-          switch (apply_tool(~revision, ~tool, ~args, zipper)) {
+          switch (
+            String.equal(tool, "fill_hole")
+              ? fill_hole(~revision, ~args, zipper)
+              : apply_tool(~revision, ~tool, ~args, zipper)
+          ) {
           | `Accepted(next) =>
             let next_revision = revision + 1;
             emit(

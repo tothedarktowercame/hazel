@@ -171,3 +171,34 @@ empty hole, an operator hole, or an explicit `?` hole tile). Holes that are not 
 sides — operator holes, unnamed holes, pattern or type holes — make
 `open_holes` true without appearing in `open`. Hole markers inside string
 literals or comments count as neither.
+
+#### Every hole: types, scope and `fill_hole`
+
+Each observation also carries `holes`: every expression, pattern and type hole
+Hazel's statics sees, in printed order (line, then column, both 1-based):
+
+```json
+{"ordinal":1,"sort":"expression","line":2,"column":4,"expected":"Int",
+ "scope":[{"name":"g","type":"Int -> ?"},{"name":"s","type":"String"}]}
+```
+
+`expected` is the type the surrounding program expects there (Hazel's `ana`;
+`?` when nothing is expected; `null` for a type hole). `scope` lists the
+user-bound variables in scope at the hole, innermost binding per name, outermost
+first; builtins are omitted. A `¿` inside a string literal is not a hole.
+
+`fill_hole` fills any of them, including nested and unnamed holes that have no
+binding path:
+
+```json
+{"op":"step","expected_revision":0,"tool":"fill_hole","args":{"hole":1,"code":"x + 1"}}
+```
+
+The ordinal is the address, and it is valid only at the revision it was observed
+at; the revision check refuses it after any other edit. Term ids are not exposed,
+because they are regenerated whenever a room is reparsed, so a replay in a new
+process would not reproduce them. Hazel keeps incomplete and ill-typed programs,
+so a fill may leave new holes (`1 +`) or a type error (`"x" + 1`). Code that is
+not a whole term (an unmatched `)`, a stray `in`) would reshape the program
+around the hole, so it is refused with `incomplete_fill`. An ordinal past the
+end is refused with `no_such_hole`.
