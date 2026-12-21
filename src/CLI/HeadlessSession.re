@@ -12,6 +12,12 @@ let string_field = (name, json) =>
   | _ => None
   };
 
+let int_field = (name, json) =>
+  switch (field(name, json)) {
+  | Some(`Int(value)) => Some(value)
+  | _ => None
+  };
+
 /* Flush after every row: an interactive client (commands on stdin) reads
  * each reply before sending the next command, so a buffered stdout would
  * deadlock the pair. */
@@ -182,7 +188,7 @@ let holes_of = zipper => {
   let scope = (ctx: Ctx.t) =>
     List.filter_map(ctx.entries, ~f=entry =>
       switch (entry) {
-      | Ctx.VarEntry({name, id, typ, _}) when user_bound(id) =>
+      | Ctx.VarEntry({ name, id, typ, _ }) when user_bound(id) =>
         Some((name, typ))
       | _ => None
       }
@@ -207,19 +213,19 @@ let holes_of = zipper => {
          } else {
            let found =
              switch (info) {
-             | Info.InfoExp({user_term, ana, ctx, _}) =>
+             | Info.InfoExp({ user_term, ana, ctx, _ }) =>
                switch (Exp.term_of(user_term)) {
                | EmptyHole =>
                  Some(("expression", Some(Typ.pretty_print(ana)), ctx))
                | _ => None
                }
-             | Info.InfoPat({user_term, ana, ctx, _}) =>
+             | Info.InfoPat({ user_term, ana, ctx, _ }) =>
                switch (Pat.term_of(user_term)) {
                | EmptyHole =>
                  Some(("pattern", Some(Typ.pretty_print(ana)), ctx))
                | _ => None
                }
-             | Info.InfoTyp({user_term, ctx, _}) =>
+             | Info.InfoTyp({ user_term, ctx, _ }) =>
                switch (Typ.term_of(user_term)) {
                | Unknown(Hole(EmptyHole)) => Some(("type", None, ctx))
                | _ => None
@@ -227,7 +233,7 @@ let holes_of = zipper => {
              | _ => None
              };
            switch (found, Haz3lcore.Measured.find_by_id(id, measured)) {
-           | (Some((sort, expected, ctx)), Some({origin, _})) =>
+           | (Some((sort, expected, ctx)), Some({ origin, _ })) =>
              Some((
                (origin.row, origin.col),
                sort,
